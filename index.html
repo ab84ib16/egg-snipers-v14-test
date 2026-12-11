@@ -1,8 +1,8 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101827"><title>Egg Snipers v14 – Collision Integration Test</title>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101827"><title>Egg Snipers v14.1 – Movement Diagnostic</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101827;color:white;font-family:system-ui;touch-action:none}canvas{display:block}
 #hud{position:fixed;inset:0;pointer-events:none}#top{position:absolute;top:8px;left:9px;right:9px;display:flex;justify-content:space-between;gap:8px}.pill{background:#09182ddd;border:1px solid #6c8da0;border-radius:12px;padding:8px 11px;font-size:13px;font-weight:800}#brand{color:#ffd166;letter-spacing:1px}#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:25px;text-shadow:0 1px 4px black}#bottom{position:absolute;bottom:12px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:end}#stick{width:112px;height:112px;border:2px solid #ffffff99;border-radius:50%;background:#18334a99;pointer-events:auto;position:relative}#nub{position:absolute;left:32px;top:32px;width:44px;height:44px;border-radius:50%;background:#e1ffffaa;border:2px solid white}#buttons{display:grid;grid-template-columns:repeat(2,70px);gap:6px;pointer-events:auto}#jump{background:#287a54}#slide{background:#8753a8}button{min-height:47px;border:1px solid #ffffff99;border-radius:12px;background:#1c526c;color:white;font-weight:900;font-size:12px;padding:6px}button:active{background:#269b9c}#fire{background:#a83742}#hint{position:absolute;left:10px;bottom:130px;font-size:11px;color:#e4f3ff;text-shadow:0 1px 3px #000}#vaultNav{position:absolute;top:58px;left:50%;transform:translateX(-50%);background:#071827eF;border:2px solid #ffd166;border-radius:14px;padding:7px 13px;font-size:13px;font-weight:900;color:#ffd166;white-space:nowrap;text-shadow:0 1px 3px #000}#toast{position:absolute;top:17%;left:50%;transform:translateX(-50%);background:#081522eF;border:1px solid #50e5df;border-radius:12px;padding:9px 13px;font-weight:800;display:none;text-align:center}#start{position:fixed;inset:0;background:linear-gradient(140deg,#0b1524f5,#17384bf5);display:flex;align-items:center;justify-content:center;padding:22px;text-align:center;z-index:5}#card{max-width:430px;background:#10283c;border:1px solid #50a0a5;border-radius:20px;padding:24px}h1{color:#ffd166;font-size:38px;margin:0 0 8px;letter-spacing:2px}#card p{line-height:1.5;color:#d8e7f4;font-size:14px}#play{width:100%;font-size:16px;background:#147c83}#rotate{display:none;position:fixed;inset:0;background:#101827;z-index:9;align-items:center;justify-content:center;text-align:center;font-weight:900;padding:25px}
-</style></head><body><div id="game"></div><div id="hud"><div id="top"><div class="pill"><span id="brand">🥚 EGG SNIPERS v14 TEST</span><br><span id="coins">COINS 0</span></div><div class="pill" id="stats">EGGS 0 · AMMO 5/5</div></div><div id="cross">+</div><div id="vaultNav">🏦 NEAREST BANK: --</div><div id="hint">MOVE: PUSH UP TO WALK FORWARD · RAMPS LEAD TO ELEVATED DECKS<br>LOOK: DRAG RIGHT SIDE<br>FOLLOW THE GOLD VAULT MARKER ABOVE.</div><div id="bottom"><div id="stick"><div id="nub"></div></div><div id="buttons"><button id="collect">COLLECT</button><button id="scope">SCOPE</button><button id="fire">FIRE</button><button id="reload">RELOAD</button><button id="bank">BANK EGGS</button><button id="jump">JUMP</button><button id="slide">SLIDE</button><button id="reset">RESET</button><button id="sound">SOUND: ON</button><button id="shop">WEAPON SHOP</button></div></div><div id="toast"></div><div id="controlDebug" style="position:fixed;left:8px;top:8px;z-index:5;background:#071b2bd9;color:#bdf5ff;padding:5px 8px;border-radius:6px;font:10px monospace;pointer-events:none">CONTROL TEST</div><div id="shopPanel" style="display:none;position:fixed;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,390px);max-height:78vh;overflow:auto;background:#10283c;border:2px solid #ffd166;border-radius:18px;padding:16px;pointer-events:auto;color:white"><h2 style="margin:0 0 8px;color:#ffd166">WEAPON & AMMO SHOP</h2><div id="shopBalance"></div><div id="shopItems"></div><button id="closeShop" style="width:100%;margin-top:10px">CLOSE</button></div></div>
+</style></head><body><div id="game"></div><div id="hud"><div id="top"><div class="pill"><span id="brand">🥚 EGG SNIPERS v14.1 TEST</span><br><span id="coins">COINS 0</span></div><div class="pill" id="stats">EGGS 0 · AMMO 5/5</div></div><div id="cross">+</div><div id="vaultNav">🏦 NEAREST BANK: --</div><div id="hint">MOVE: PUSH UP TO WALK FORWARD · RAMPS LEAD TO ELEVATED DECKS<br>LOOK: DRAG RIGHT SIDE<br>FOLLOW THE GOLD VAULT MARKER ABOVE.</div><div id="bottom"><div id="stick"><div id="nub"></div></div><div id="buttons"><button id="collect">COLLECT</button><button id="scope">SCOPE</button><button id="fire">FIRE</button><button id="reload">RELOAD</button><button id="bank">BANK EGGS</button><button id="jump">JUMP</button><button id="slide">SLIDE</button><button id="reset">RESET</button><button id="sound">SOUND: ON</button><button id="shop">WEAPON SHOP</button></div></div><div id="toast"></div><div id="controlDebug" style="position:fixed;left:8px;top:8px;z-index:5;background:#071b2bd9;color:#bdf5ff;padding:5px 8px;border-radius:6px;font:10px monospace;pointer-events:none">CONTROL TEST</div><div id="shopPanel" style="display:none;position:fixed;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,390px);max-height:78vh;overflow:auto;background:#10283c;border:2px solid #ffd166;border-radius:18px;padding:16px;pointer-events:auto;color:white"><h2 style="margin:0 0 8px;color:#ffd166">WEAPON & AMMO SHOP</h2><div id="shopBalance"></div><div id="shopItems"></div><button id="closeShop" style="width:100%;margin-top:10px">CLOSE</button></div></div>
 <div id="start"><div id="card"><h1>EGG SNIPERS</h1><p><b>3D single-player prototype · v14 collision test</b><br>New: substep wall collision, tree and rock collision, and solid raised-platform sides. Collect eggs or snipe moving opponents. A direct hit stuns an opponent and steals the egg they carry. Bank up to three eggs at four corner banks. Opponents can jump and slide too. Sound effects are included.</p><p>Rotate to landscape. Push the left joystick up to move forward. Follow the VAULT marker at the top to find where to bank eggs.</p><button id="play">ENTER THE ARENA</button></div></div><div id="rotate">↻<br><br>Rotate your tablet to landscape mode.</div>
 <div id="bootError" style="display:none;position:fixed;z-index:20;left:10px;right:10px;bottom:10px;background:#4b1720;color:#fff;border:2px solid #ff9a9a;border-radius:12px;padding:12px;font:13px system-ui;white-space:pre-wrap"></div>
 <script>
@@ -243,27 +243,35 @@ let audioCtx=null,soundOn=true;function audio(){if(!soundOn)return null;if(!audi
 };$('#sound').onclick=()=>{soundOn=!soundOn;$('#sound').textContent='SOUND: '+(soundOn?'ON':'OFF');if(soundOn){audio();sfx.collect()}};
 const toast=s=>{let t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',1700)},refresh=()=>{$('#coins').textContent='COINS '+p.coins;$('#stats').textContent=`EGGS ${p.carry} · AMMO ${p.ammo}/5`;localStorage.eggsCoins=p.coins;localStorage.eggsBanked=p.banked},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const PLAYER_RADIUS=.34;
+let movementDiag={dx:0,dz:0,blockedBy:'none',attempted:0,accepted:0};
 function blocked(x,z,feetY=p.groundY||0){
  if(Math.abs(x)>38.5-PLAYER_RADIUS||Math.abs(z)>38.5-PLAYER_RADIUS)return true;
- return solids.some(o=>{
+ for(const o of solids){
   // Raised platforms block their vertical sides, but are traversable from their top.
-  if(feetY>=o.h-.16)return false;
+  if(feetY>=o.h-.16)continue;
   const cx=clamp(x,o.x-o.w/2,o.x+o.w/2),cz=clamp(z,o.z-o.d/2,o.z+o.d/2);
-  return (x-cx)*(x-cx)+(z-cz)*(z-cz)<PLAYER_RADIUS*PLAYER_RADIUS;
- });
+  if((x-cx)*(x-cx)+(z-cz)*(z-cz)<PLAYER_RADIUS*PLAYER_RADIUS){
+   movementDiag.blockedBy=`${o.kind||'solid'} @ ${o.x.toFixed(1)},${o.z.toFixed(1)}`;
+   return true;
+  }
+ }
+ return false;
 }
 function movePlayer(dx,dz){
  // Small substeps prevent tunnelling at mobile frame rates. Resolve X and Z
  // separately to preserve wall sliding and allow recovery around corners.
+ const startX=p.x,startZ=p.z;
+ movementDiag={dx,dz,blockedBy:'none',attempted:0,accepted:0};
  const distance=Math.hypot(dx,dz),steps=Math.max(1,Math.ceil(distance/.12));
  const sx=dx/steps,sz=dz/steps;
  for(let i=0;i<steps;i++){
-  const nx=p.x+sx,nz=p.z+sz;
+  const nx=p.x+sx,nz=p.z+sz;movementDiag.attempted+=2;
   const nextGroundX=rampHeightAt(nx,p.z);
-  if(nextGroundX<=p.groundY+.32 && !blocked(nx,p.z,nextGroundX))p.x=nx;
+  if(nextGroundX<=p.groundY+.32 && !blocked(nx,p.z,nextGroundX)){p.x=nx;movementDiag.accepted++;}
   const nextGroundZ=rampHeightAt(p.x,nz);
-  if(nextGroundZ<=p.groundY+.32 && !blocked(p.x,nz,nextGroundZ))p.z=nz;
+  if(nextGroundZ<=p.groundY+.32 && !blocked(p.x,nz,nextGroundZ)){p.z=nz;movementDiag.accepted++;}
  }
+ movementDiag.dx=p.x-startX;movementDiag.dz=p.z-startZ;
 }
 function nearest(){let best=null,d0=2.4;for(let e of eggs){let d=Math.hypot(e.m.position.x-p.x,e.m.position.z-p.z);if(!e.dead&&d<d0){best=e;d0=d}}return best}
 function collect(){let e=nearest();if(!e)return toast('Move closer to an egg');if(p.carry>=3)return toast('Carry limit reached – bank eggs');e.dead=true;scene.remove(e.m);scene.remove(e.ring);if(e.halo)scene.remove(e.halo);p.carry++;sfx.collect();
@@ -297,7 +305,7 @@ function updateVaultNav(){let v=vaults[0],d=Math.hypot(p.x-v.x,p.z-v.z);for(cons
 function updateControlDebug(f,s){
  const el=document.getElementById('controlDebug');if(!el)return;
  let deg=((Math.round(p.yaw*180/Math.PI)%360)+360)%360;
- el.textContent=`V14 COLLISION TEST · FACING ${deg}° · INPUT F:${f.toFixed(1)} R:${s.toFixed(1)}`;
+ el.textContent=`V14.1 MOVE DIAGNOSTIC · FACING ${deg}° · INPUT F:${f.toFixed(1)} R:${s.toFixed(1)} · POS ΔX:${movementDiag.dx.toFixed(3)} ΔZ:${movementDiag.dz.toFixed(3)} · MOVED ${movementDiag.accepted}/${movementDiag.attempted} · BLOCK:${movementDiag.blockedBy}`;
 }
 const clock=new THREE.Clock();function frame(t){requestAnimationFrame(frame);let dt=Math.min(.04,clock.getDelta());if(started){updateVaultNav();// Camera-relative movement test build:
  // Touch coordinates: up is negative Y, down positive Y; right is positive X.
